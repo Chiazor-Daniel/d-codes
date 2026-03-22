@@ -6,6 +6,7 @@ class Settings(BaseSettings):
     DATABASE_URL : str
     JWT_ALGORITHM:str
     JWT_SECRET:str
+    GOOGLE_CLIENT_ID: str | None = None
     REDIS_HOST: str = "localhost"
     REDIS_PORT: int = 6379
     REDIS_URL : str = "redis://localhost:6379/0"

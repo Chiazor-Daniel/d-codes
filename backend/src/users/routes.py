@@ -5,7 +5,9 @@ from src.users.dependencies import RefreshTokenBearer
 from src.users.utils import create_url_safe_token, decode_url_safe_token, generate_password_hash, verify_password, create_access_token, decode_token
 from src.config import Config
 from src.mail import create_message, safe_send
-from .schemas import EmailModel, PasswordResetConfirmModel, PasswordResetRequestModel, UserCreateModel, UserLoginModel, UserModel
+from .schemas import EmailModel, PasswordResetConfirmModel, PasswordResetRequestModel, UserCreateModel, UserLoginModel, UserModel, GoogleLoginModel
+from google.oauth2 import id_token
+from google.auth.transport import requests
 from .service import UserService
 from src.db.main import get_session
 from sqlmodel.ext.asyncio.session import AsyncSession
@@ -104,6 +106,69 @@ async def verify_user_account(token:str, session: AsyncSession = Depends(get_ses
         )
 
     
+
+@auth_router.post("/google")
+async def google_login(login_data:GoogleLoginModel, session: AsyncSession = Depends(get_session)):
+    token = login_data.id_token
+    try:
+        id_info = id_token.verify_oauth2_token(
+            token, requests.Request(), Config.GOOGLE_CLIENT_ID, clock_skew_in_seconds=10
+        )
+        email = id_info.get("email")
+        first_name = id_info.get("given_name", "User")
+        last_name = id_info.get("family_name", "")
+        
+        if not email:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No email provided by Google")
+            
+        user = await user_service.get_user_by_email(email, session)
+        
+        if not user:
+            random_suffix = str(uuid.uuid4())[:4]
+            username = f"us_{random_suffix}"
+            random_password = str(uuid.uuid4())[:6]
+            
+            user_data = UserCreateModel(
+                first_name=first_name[:25],
+                last_name=last_name[:25],
+                username=username,
+                email=email,
+                password_hash=random_password
+            )
+            # Service layer creates the user and hashes the password
+            user = await user_service.create_user(user_data, session)
+            await user_service.update_user(user, {"is_verified": True}, session)
+            
+        access_token = create_access_token(
+            user_data={
+                'email' : user.email,
+                'user_uid' : str(user.uid),
+                'role': user.role,
+            }
+        )
+        refresh_token = create_access_token(
+            user_data={
+                'email' : user.email,
+                'user_uid' : str(user.uid)
+            },
+            refresh= True,
+            expiry= timedelta(days=REFRESH_TOKEN_EXPIRY)
+        )
+            
+        return JSONResponse(
+            content={
+                "message": "Google Login successful",
+                "access_token": access_token,
+                "refresh_token": refresh_token,
+                "user":{
+                    "email": user.email,
+                    "username": user.username,
+                    "uid": str(user.uid),
+                }
+            }
+        )
+    except ValueError:
+        raise HTTPException(status_code= status.HTTP_401_UNAUTHORIZED, detail="Invalid Google token")
 
 @auth_router.post("/login")
 async def user_login(login_data:UserLoginModel, session: AsyncSession = Depends(get_session)):
