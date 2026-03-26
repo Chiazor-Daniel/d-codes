@@ -2,7 +2,7 @@ from passlib.context import CryptContext
 from datetime import datetime, timedelta
 import logging
 import jwt
-from src.config import Config
+from src.core.config import Config
 import uuid
 from itsdangerous import URLSafeTimedSerializer
 

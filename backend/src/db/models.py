@@ -33,4 +33,32 @@ class User(SQLModel, table=True):
     
     def __repr__(self):
         return f"<User {self.username}>"
-   
+    
+
+class Video(SQLModel, table=True):
+    __tablename__ = 'videos'
+
+    uid: uuid.UUID = Field(
+        sa_column=Column(pg.UUID, primary_key=True, default=uuid.uuid4)
+    )
+    yt_video_id: str = Field(sa_column=Column(pg.VARCHAR, unique=True, index=True))
+    title: str
+    description: Optional[str]
+    thumbnail_url: str
+    view_count: int = 0
+    like_count: int = 0
+    transcript: Optional[str] = Field(sa_column=Column(pg.TEXT))
+    created_at: datetime = Field(sa_column=Column(pg.TIMESTAMP, default=datetime.now))
+    
+    comments: List["Comment"] = Relationship(back_populates="video")
+
+class Comment(SQLModel, table=True):
+    __tablename__ = 'comments'
+
+    uid: uuid.UUID = Field(
+        sa_column=Column(pg.UUID, primary_key=True, default=uuid.uuid4)
+    )
+    text: str = Field(sa_column=Column(pg.TEXT))
+    author: str
+    video_id: uuid.UUID = Field(foreign_key="videos.uid")
+    video: "Video" = Relationship(back_populates="comments")

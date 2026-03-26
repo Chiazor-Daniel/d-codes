@@ -7,9 +7,9 @@ from .utils import decode_token
 from fastapi.exceptions import HTTPException
 from src.db.main import get_session
 from sqlmodel.ext.asyncio.session import AsyncSession
-from .service import UserService
+from ..users.service import UserService
 from typing import Any, List
-from src.db.redis import token_in_blocklist
+from src.core.redis import token_in_blocklist
 
 
 

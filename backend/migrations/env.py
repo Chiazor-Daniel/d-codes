@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 from src.db.models import User
 from sqlmodel import SQLModel
-from src.config import Config
+from src.core.config import Config
 
 # i added this .replace func to fix the % issue in the connection string
 database_url = Config.DATABASE_URL.replace("%", "%%")
