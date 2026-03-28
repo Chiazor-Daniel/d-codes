@@ -1,5 +1,5 @@
 from redis import asyncio as aioredis
-from src.config import Config
+from src.core.config import Config
 
 JTI_EXPIRY=3600
 

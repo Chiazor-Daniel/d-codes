@@ -1,11 +1,19 @@
 from typing import List
 import uuid
 from fastapi import BackgroundTasks, status, APIRouter, Depends
-from src.users.dependencies import RefreshTokenBearer
-from src.users.utils import create_url_safe_token, decode_url_safe_token, generate_password_hash, verify_password, create_access_token, decode_token
-from src.config import Config
-from src.mail import create_message, safe_send
-from .schemas import EmailModel, PasswordResetConfirmModel, PasswordResetRequestModel, UserCreateModel, UserLoginModel, UserModel, GoogleLoginModel
+from src.core.dependencies import RefreshTokenBearer, AccessTokenBearer, get_current_user, RoleChecker
+from src.core.utils import create_url_safe_token, decode_url_safe_token, generate_password_hash, verify_password, create_access_token, decode_token
+from src.core.config import Config
+from src.core.mail import create_message, safe_send
+from .schemas import (
+    EmailModel,
+    PasswordResetConfirmModel,
+    PasswordResetRequestModel,
+    UserCreateModel,
+    UserLoginModel,
+    UserModel,
+    GoogleLoginModel,
+)
 from google.oauth2 import id_token
 from google.auth.transport import requests
 from .service import UserService
@@ -13,14 +21,15 @@ from src.db.main import get_session
 from sqlmodel.ext.asyncio.session import AsyncSession
 from fastapi.exceptions import HTTPException
 from fastapi.responses import JSONResponse
-from datetime import timedelta,datetime
-from src.db.redis import add_jti_to_blocklist
-from src.users.dependencies import AccessTokenBearer, get_current_user, RoleChecker
+from datetime import timedelta, datetime
+from src.core.redis import add_jti_to_blocklist
+
 
 
 auth_router = APIRouter()
 user_service = UserService()
 role_checker = RoleChecker(['Admin'])
+
 
 REFRESH_TOKEN_EXPIRY =2
 
