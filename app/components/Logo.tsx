@@ -4,7 +4,6 @@ export default function Logo() {
       <h1 className="font-righteous text-[5rem] md:text-[4rem] sm:text-[3rem] font-normal text-text-primary tracking-[0.02em] m-0 lowercase">
         vidsolve
       </h1>
-      {/* Brush stroke with gentle curve in middle */}
       <svg 
         className="w-[105%] h-[14px] sm:h-[10px] mt-[-8px] sm:mt-[-6px] " 
         viewBox="0 0 200 20" 

@@ -10,13 +10,10 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ activeItem = 'new', onItemClick, isOpen = true, onToggle }: SidebarProps) {
-  // Collapsed state - Gemini style slim sidebar with icons only
   if (!isOpen) {
     return (
       <aside className="fixed left-0 top-0 bottom-0 w-[60px] bg-[#0d0e0e] flex flex-col z-[100]">
-        {/* Top Icons */}
         <div className="flex flex-col items-center pt-5 gap-2">
-          {/* Hamburger Menu Toggle */}
           <button
             onClick={onToggle}
             className="w-10 h-10 flex items-center justify-center rounded-full text-[#9CA3AF] hover:bg-[#1a1c1c] transition-all duration-200"
@@ -25,7 +22,6 @@ export default function Sidebar({ activeItem = 'new', onItemClick, isOpen = true
             <Menu size={22} strokeWidth={1.8} />
           </button>
           
-          {/* New Chat Icon */}
           <button
             onClick={() => onItemClick?.('new')}
             className="w-10 h-10 flex items-center justify-center rounded-full text-[#9CA3AF] hover:bg-[#1a1c1c] transition-all duration-200"
@@ -35,7 +31,6 @@ export default function Sidebar({ activeItem = 'new', onItemClick, isOpen = true
           </button>
         </div>
         
-        {/* Bottom Settings Icon */}
         <div className="mt-auto pb-5 flex justify-center">
           <button
             className="w-10 h-10 flex items-center justify-center rounded-full text-[#9CA3AF] hover:bg-[#1a1c1c] transition-all duration-200"
@@ -48,12 +43,9 @@ export default function Sidebar({ activeItem = 'new', onItemClick, isOpen = true
     );
   }
 
-  // Expanded state - Full sidebar with history
   return (
     <aside className="fixed left-0 top-0 bottom-0 w-[280px] bg-[#0d0e0e] border-r border-[#1a1c1c] flex flex-col z-[100] transition-all duration-300 ease-in-out">
-      {/* Top Section */}
       <div className="p-5 pt-5">
-        {/* Header with hamburger and new chat */}
         <div className="flex items-center gap-3 mb-6">
           <button
             onClick={onToggle}
@@ -72,9 +64,7 @@ export default function Sidebar({ activeItem = 'new', onItemClick, isOpen = true
         </div>
       </div>
 
-      {/* Library Section */}
       <div className="flex-1 overflow-y-auto px-3 py-2 custom-scrollbar">
-        {/* Today Group */}
         <div className="mb-8">
           <h3 className="text-[#6B7280] text-[11px] font-bold uppercase tracking-[0.15em] mb-5 pl-3 opacity-60">
             Today
@@ -97,7 +87,6 @@ export default function Sidebar({ activeItem = 'new', onItemClick, isOpen = true
           </div>
         </div>
 
-        {/* Yesterday Group */}
         <div className="mb-8">
           <h3 className="text-[#6B7280] text-[11px] font-bold uppercase tracking-[0.15em] mb-5 pl-3 opacity-60">
             Yesterday
@@ -120,7 +109,6 @@ export default function Sidebar({ activeItem = 'new', onItemClick, isOpen = true
           </div>
         </div>
         
-        {/* Previous 7 Days Group */}
         <div className="mb-8">
           <h3 className="text-[#6B7280] text-[11px] font-bold uppercase tracking-[0.15em] mb-5 pl-3 opacity-60">
             Previous 7 Days
@@ -138,7 +126,6 @@ export default function Sidebar({ activeItem = 'new', onItemClick, isOpen = true
 
       </div>
 
-      {/* User Profile Footer */}
       <div className="p-4 border-t border-[#1a1c1c] bg-[#0d0e0e]">
         <button className="w-full flex items-center gap-3 p-2.5 rounded-full hover:bg-[#1a1c1c] transition-all duration-200 group">
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#20B8B8] to-[#115e5e] flex items-center justify-center text-[#ffffff] font-bold text-xs">

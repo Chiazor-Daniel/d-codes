@@ -25,7 +25,6 @@ export default function SearchInput({
   const [isFocused, setIsFocused] = useState(false);
   const [isLaunching, setIsLaunching] = useState(false);
   
-  // Typewriter states
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -62,10 +61,8 @@ export default function SearchInput({
   const handleSubmit = () => {
     if (query.trim() && onSearch && !isLaunching) {
       setIsLaunching(true);
-      // Wait for launch animation
       setTimeout(() => {
         onSearch(query.trim());
-        // Reset after animation
         setTimeout(() => setIsLaunching(false), 1000);
       }, 400);
     }
@@ -80,7 +77,6 @@ export default function SearchInput({
 
   return (
     <div className="w-full flex flex-col gap-6">
-      {/* Main Input Container - Larger, modern rounded rectangle */}
       <div 
         className={`
           bg-[#1e1f20] w-full
@@ -101,7 +97,6 @@ export default function SearchInput({
           paddingBottom: '20px'
         }}
       >
-        {/* Placeholder Overlay with Typewriter Effect */}
         {!query && !isFocused && (
           <div 
             className="absolute left-[70px] pointer-events-none flex items-center text-[#8E9297] font-sans text-[20px] pointer-events-none"
@@ -114,7 +109,6 @@ export default function SearchInput({
           </div>
         )}
 
-        {/* Text Input Area - Massive professional padding */}
         <div className="flex-1 flex flex-col justify-center" style={{ marginLeft: '20px' }}>
           <textarea
             className="w-full bg-transparent border-none text-white font-sans text-[20px] leading-relaxed placeholder:text-transparent focus:outline-none focus:ring-0 disabled:opacity-60 resize-none overflow-hidden"
@@ -129,7 +123,6 @@ export default function SearchInput({
             rows={1}
             onChange={(e) => {
               setQuery(e.target.value);
-              // Simple auto-resize logic
               e.target.style.height = 'inherit';
               e.target.style.height = `${e.target.scrollHeight}px`;
             }}
@@ -141,7 +134,6 @@ export default function SearchInput({
           />
         </div>
 
-        {/* Animated Rocket Button Section */}
         <div style={{ marginLeft: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, height: '100px', width: '64px', position: 'relative' }}>
           <button 
             onClick={handleSubmit}
@@ -170,17 +162,14 @@ export default function SearchInput({
                   strokeWidth={2} 
                 />
                 
-                {/* High-Quality Animated SVG Flame */}
                 {query.trim() && !isLoading && !isLaunching && (
                   <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
                     <svg width="24" height="40" viewBox="0 0 24 40" className="animate-flame-flicker">
-                      {/* Outer Flame Glow */}
                       <path 
                         d="M12 40 C12 40, 22 30, 22 18 C22 6, 12 0, 12 0 C12 0, 2 6, 2 18 C2 30, 12 40, 12 40Z" 
                         fill="url(#outerFlame)"
                         className="opacity-60 blur-[1px]"
                       />
-                      {/* Inner Flame Core */}
                       <path 
                         d="M12 36 C12 36, 18 28, 18 18 C18 10, 12 6, 12 6 C12 6, 6 10, 6 18 C6 28, 12 36, 12 36Z" 
                         fill="url(#innerFlame)"
@@ -199,14 +188,12 @@ export default function SearchInput({
                         </linearGradient>
                       </defs>
                     </svg>
-                    {/* Extra Glow Point */}
                     <div className="w-6 h-6 bg-[#20B8B8] rounded-full blur-xl opacity-40 absolute bottom-0 animate-flame-glow" />
                   </div>
                 )}
               </div>
             )}
             
-            {/* Launch Tail Effect */}
             {isLaunching && (
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 h-24 w-10 bg-gradient-to-b from-[#20B8B8] to-transparent blur-xl opacity-70 z-[-1]" />
             )}

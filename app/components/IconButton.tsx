@@ -23,7 +23,6 @@ export default function IconButton({
   variant = 'default',
   className = '',
 }: IconButtonProps) {
-  // Size-specific classes
   const sizeClasses = {
     sm: 'p-1.5',
     md: 'p-2 min-w-[48px]',
@@ -36,7 +35,6 @@ export default function IconButton({
     lg: 24,
   };
 
-  // Variant-specific classes
   const variantClasses = {
     default: `text-text-secondary hover:text-text-primary hover:bg-bg-hover ${
       isActive ? 'text-accent-primary bg-bg-hover' : ''
