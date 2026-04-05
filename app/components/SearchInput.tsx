@@ -76,45 +76,33 @@ export default function SearchInput({
   };
 
   return (
-    <div className="w-full flex flex-col gap-6">
+    <div className="w-full flex flex-col" style={{ gap: '24px' }}>
       <div 
-        className={`
-          bg-[#1e1f20] w-full
-          rounded-[32px]
-          transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
-          flex items-center relative group
-          border-2 border-transparent
-          ${isFocused 
-            ? 'border-[#20B8B8]/60 shadow-[0_0_40px_rgba(32,184,184,0.15)]' 
-            : 'hover:bg-[#252628]'
-          }
-        `}
+        className={`w-full transition-all duration-300 flex items-center relative group ${isFocused ? 'ring-1 ring-[#8ab4f8]' : ''}`}
         style={{ 
-          minHeight: '120px',
-          paddingLeft: '40px',
-          paddingRight: '40px',
-          paddingTop: '20px',
-          paddingBottom: '20px'
+          minHeight: '64px',
+          padding: '12px 24px',
+          backgroundColor: '#252628',
+          border: '1px solid #3d4043',
+          borderRadius: '24px'
         }}
       >
         {!query && !isFocused && (
           <div 
-            className="absolute left-[70px] pointer-events-none flex items-center text-[#8E9297] font-sans text-[20px] pointer-events-none"
+            className="absolute left-[24px] pointer-events-none flex items-center text-[#8E9297] font-sans text-[16px] pointer-events-none"
             style={{ top: '50%', transform: 'translateY(-50%)' }}
           >
             <span>{placeholder || displayedText}</span>
             {!placeholder && (
-              <span className="w-[2px] h-[24px] bg-[#20B8B8] ml-[2px] animate-blink" aria-hidden="true" />
+              <span className="w-[2px] h-[20px] bg-[#8ab4f8] ml-[2px] animate-blink" aria-hidden="true" />
             )}
           </div>
         )}
 
-        <div className="flex-1 flex flex-col justify-center" style={{ marginLeft: '20px' }}>
+        <div className="flex-1 flex flex-col justify-center">
           <textarea
-            className="w-full bg-transparent border-none text-white font-sans text-[20px] leading-relaxed placeholder:text-transparent focus:outline-none focus:ring-0 disabled:opacity-60 resize-none overflow-hidden"
+            className="w-full bg-transparent border-none text-[#e3e3e3] font-sans text-[16px] leading-[24px] placeholder:text-transparent focus:outline-none focus:ring-0 disabled:opacity-60 resize-none overflow-hidden"
             style={{ 
-              paddingLeft: '10px',
-              paddingRight: '10px',
               outline: 'none',
               border: 'none',
               boxShadow: 'none'
@@ -134,7 +122,7 @@ export default function SearchInput({
           />
         </div>
 
-        <div style={{ marginLeft: '30px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, height: '100px', width: '64px', position: 'relative' }}>
+        <div style={{ marginLeft: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, height: '48px', width: '48px', position: 'relative' }}>
           <button 
             onClick={handleSubmit}
             disabled={isLoading || !query.trim() || isLaunching}

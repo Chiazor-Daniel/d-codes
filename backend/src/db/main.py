@@ -1,9 +1,8 @@
 from sqlmodel import create_engine, text, SQLModel
-from sqlalchemy.ext.asyncio import AsyncEngine
+from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from src.core.config import Config
 from sqlmodel.ext.asyncio.session import AsyncSession
 from sqlalchemy.orm import sessionmaker
-
 
 
 async_engine = AsyncEngine(
@@ -28,4 +27,4 @@ async def get_session() -> AsyncSession:
     )
     
     async with Session() as session:
-        yield session
+        yield session

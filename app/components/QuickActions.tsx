@@ -22,17 +22,24 @@ const actions: QuickAction[] = [
 
 export default function QuickActions({ onActionClick }: QuickActionsProps) {
   return (
-    <div className="flex flex-wrap justify-center gap-3">
+    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px', marginTop: '16px' }}>
       {actions.map((action) => {
         const Icon = action.icon;
         return (
           <button
             key={action.id}
-            className="flex items-center gap-2 py-2.5 px-4 bg-[#1e1f20] border border-[#3d4043] rounded-full text-[#c4c7c5] text-[14px] font-normal cursor-pointer transition-all duration-200 hover:bg-[#2d2e30] hover:border-[#5f6368]"
+            className="flex items-center text-[#9aa0a6] cursor-pointer transition-colors duration-200 hover:bg-[#2d2e30]"
+            style={{ 
+              padding: '6px 14px', 
+              gap: '8px',
+              backgroundColor: 'transparent',
+              border: '1px solid #3d4043',
+              borderRadius: '9999px',
+            }}
             onClick={() => onActionClick?.(action.id)}
           >
-            <Icon size={16} className={action.iconColor ? '' : 'text-[#c4c7c5]'} style={action.iconColor ? { color: action.iconColor } : {}} strokeWidth={1.8} />
-            <span>{action.label}</span>
+            <Icon size={16} style={action.iconColor ? { color: action.iconColor } : { color: '#9aa0a6' }} strokeWidth={1.8} />
+            <span style={{ fontSize: '13.5px', fontWeight: 500, letterSpacing: '0.2px' }}>{action.label}</span>
           </button>
         );
       })}

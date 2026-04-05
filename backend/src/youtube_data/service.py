@@ -9,7 +9,7 @@ class YouTubeService:
         """Purely synchronous: Fetches data and returns it as a list of dicts."""
         results = []
         search_res = self.client.search().list(
-            q=query, part='snippet', maxResults=5, type='video'
+            q=query, part='snippet', maxResults=10, type='video'
         ).execute()
 
         for item in search_res['items']:
@@ -28,7 +28,7 @@ class YouTubeService:
             # Comments
             comments = []
             try:
-                c_res = self.client.commentThreads().list(videoId=v_id, part='snippet', maxResults=10).execute()
+                c_res = self.client.commentThreads().list(videoId=v_id, part='snippet', maxResults=50).execute()
                 for c_item in c_res['items']:
                     snippet = c_item['snippet']['topLevelComment']['snippet']
                     comments.append({
